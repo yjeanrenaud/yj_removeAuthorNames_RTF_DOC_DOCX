@@ -8,9 +8,11 @@ Comments and tracked changes are preserved, however, without names.
 This is just a PowerShell Script. It runs on PS5 and PS7. You might want to self-sign it so you can load it as a module:
 - if you do not want to sign the ps1-file, you may also lower `ExecutionPolicy` in Powershell as admin:
 ```
-Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy Allsigned -Force;
+Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy Unrestricted -Force;
 ```
-- otherwise, create a self-signed code-signing certificate
+To undo, set `-ExecutionPolicy Allsigned` again.
+
+- **otherwise**, create a self-signed code-signing certificate
  ```
 $ModuleName = YJ-Remove-WordAuthors
 # Create a self-signed code-signing certificate in CurrentUser\My
